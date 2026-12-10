@@ -1,0 +1,36 @@
+cvm-version: "0.14.18"
+cpus: 2
+memory: 8192
+
+networks:
+  egress:
+    egress: allowlist
+    allow:
+      - connect.squareup.com
+
+volumes:
+  - name: data
+    owner: "10002:10002"
+
+containers:
+  - name: app
+    image: "ghcr.io/bin-482/cvm-b:v0.1.0@sha256:858ee7eb8d5240712bfa63500b578a1486bb49a8bad2f835757a283eb437a496"
+    user: "10002:10002"
+    read_only: true
+    restart: on-failure
+    stop_timeout: 30
+    networks:
+      - egress
+    persistent_volumes:
+      - "data:/var/lib/app-data"
+    tmpfs:
+      /run/app-secrets: "size=4m"
+      /tmp: "size=32m"
+
+shim:
+  upstream-port: 8402
+  upstream-container: app
+  drain_connections: true
+  drain_timeout: "120s"
+  paths:
+    - "/*"
