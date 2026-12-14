@@ -14,7 +14,7 @@ volumes:
 
 containers:
   - name: app
-    image: "ghcr.io/bin-482/cvm-b:v0.1.0@sha256:858ee7eb8d5240712bfa63500b578a1486bb49a8bad2f835757a283eb437a496"
+    image: "ghcr.io/bin-482/cvm-b:v0.2.0@sha256:c37e23d9297518b53bda4e03673127fef5f41c030a5ba67110cacc3dbaa6a696"
     user: "10002:10002"
     read_only: true
     restart: on-failure
